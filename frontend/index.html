@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackly - Study Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+    <div class="app-container" id="appContainer">
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div class="logo">&emsp;&emsp;Trackly</div>
+            <div class="auth-buttons" id="authButtons">
+                <button class="auth-btn" onclick="openModal('loginModal')">Login</button>
+                <button class="auth-btn" onclick="openModal('signupModal')">Sign Up</button>
+            </div>
+            <div class="user-menu" id="userMenu" style="display: none;">
+                <span id="userName"></span>
+                <button class="auth-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+                <h2 style="color: #1e90ff; margin-bottom: 20px;">Login to Trackly</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email:</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="signupModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('signupModal')">&times;</span>
+                <h2 style="color: #1e90ff; margin-bottom: 20px;">Join Trackly</h2>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="signupName">Full Name:</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email:</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password:</label>
+                        <input type="password" id="signupPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupConfirm">Confirm Password:</label>
+                        <input type="password" id="signupConfirm" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Sign Up</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="goalModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('goalModal')">&times;</span>
+                <h2 style="color: #1e90ff; margin-bottom: 20px;">Create New Goal</h2>
+                <form id="goalForm">
+                    <div class="form-group">
+                        <label for="goalTitle">Goal Title:</label>
+                        <input type="text" id="goalTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalDescription">Description:</label>
+                        <textarea id="goalDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalType">Goal Type:</label>
+                        <select id="goalType" style="width: 100%; padding: 12px; border: 2px solid #e1f5fe; border-radius: 10px;">
+                            <option value="tasks">Tasks</option>
+                            <option value="sessions">Sessions</option>
+                            <option value="focus_time">Focus Time</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalTarget">Target Value:</label>
+                        <input type="number" id="goalTarget" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="goalDeadline">Deadline:</label>
+                        <input type="date" id="goalDeadline">
+                    </div>
+                    <button type="submit" class="submit-btn">Create Goal</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="addEventModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('addEventModal')">&times;</span>
+                <h2 style="color: #1e90ff; margin-bottom: 20px;">Add Calendar Event</h2>
+                <form id="eventForm">
+                    <div class="form-group">
+                        <label for="eventTitle">Event Title:</label>
+                        <input type="text" id="eventTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDate">Date:</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventStartTime">Start Time:</label>
+                        <input type="time" id="eventStartTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="eventEndTime">End Time:</label>
+                        <input type="time" id="eventEndTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="eventLocation">Location:</label>
+                        <input type="text" id="eventLocation" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDescription">Description:</label>
+                        <textarea id="eventDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventPriority">Priority:</label>
+                        <select id="eventPriority" style="width: 100%; padding: 12px; border: 2px solid #e1f5fe; border-radius: 10px;">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Add Event</button>
+                </form>
+            </div>
+        </div>
+
+        <nav class="sidebar" id="sidebar">
+            <ul>
+                <li class="active" data-page="dashboard">📊 Dashboard</li>
+                <li data-page="pomodoro">🍅 Pomodoro</li>
+                <li data-page="eisenhower">✅ Eisenhower Matrix</li>
+                <li data-page="habits">🎯 Habit Tracker</li>
+                <li data-page="calendar">📅 Calendar</li>
+                <li data-page="journal">📔 Journal</li>
+                <li data-page="profile">⚙ Settings</li>
+            </ul>
+        </nav>
+
+        <main class="main-content" id="mainContent">
+            <div class="page active" id="dashboard">
+                <div class="welcome-message">
+                    <h1>Welcome to Trackly!</h1>
+                    <p>Your Productivity and Focus Tracker</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card pomodoro-card">
+                        <button class="extend-btn" onclick="switchPage('pomodoro')" title="Full Screen">⤢</button>
+                        <h3>🍅 Pomodoro Timer</h3>
+                        <div class="timer-display" id="timerDisplay">25:00</div>
+                        <div class="timer-controls">
+                            <button class="timer-btn" onclick="startTimer()">Start</button>
+                            <button class="timer-btn" onclick="pauseTimer()">Pause</button>
+                            <button class="timer-btn" onclick="resetTimer()">Reset</button>
+                            <button class="timer-btn complete-btn" onclick="completeSession()">Complete</button>
+                        </div>
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 10px;">Click "Complete" when you finish a focused study session</p>
+                    </div>
+
+                    <div class="card tasks-card">
+                        <h3>📝 Today's Tasks</h3>
+                        <div class="task-input-container">
+                            <input type="text" class="task-input" id="taskInput" placeholder="Add a new task...">
+                            <button class="add-task-btn" onclick="addTask()">Add</button>
+                        </div>
+                        <div id="taskList">
+                            <div class="empty-tasks">
+                                <i>📋</i>
+                                <h4>No tasks yet!</h4>
+                                <p>Start by adding your first task above</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card quote-card">
+                        <h3>💡 Daily Motivation</h3>
+                        <div class="quote-text" id="quoteText">Success is not final, failure is not fatal: it is the courage to continue that counts.</div>
+                        <div class="quote-author" id="quoteAuthor">- Winston Churchill</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="pomodoro">
+                <div class="full-pomodoro">
+                    <h1 style="color: #1e90ff; margin-bottom: 30px;">🍅 Pomodoro Focus Timer</h1>
+                    <div class="full-timer-display" id="fullTimerDisplay">25:00</div>
+                    <div class="timer-controls">
+                        <button class="timer-btn" onclick="startTimer()">Start</button>
+                        <button class="timer-btn" onclick="pauseTimer()">Pause</button>
+                        <button class="timer-btn" onclick="resetTimer()">Reset</button>
+                            <button class="timer-btn complete-btn" onclick="completeSession()">Complete</button>
+                    </div>
+                    <div class="session-info">
+                        <div class="session-stat">
+                            <h3>Current Session</h3>
+                            <div id="currentSession">1</div>
+                        </div>
+                        <div class="session-stat">
+                            <h3>Sessions Today</h3>
+                            <div id="sessionsToday">0</div>
+                        </div>
+                        <div class="session-stat">
+                            <h3>Mode</h3>
+                            <div id="timerMode">Work</div>
+                        </div>
+                        <div class="session-stat">
+                            <h3>Total Focus Time</h3>
+                            <div id="totalFocusTime">0h 0m</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="analytics">
+                <div class="card">
+                    <h2 style="color: #1e90ff; margin-bottom: 30px;">📈 Weekly Analytics</h2>
+                    <div class="analytics-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                        <div class="weekly-stat">
+                            <h3>This Week's Performance</h3>
+                            <div class="weekly-stats" id="weeklyStats">
+                                <div class="stat-item">
+                                    <span>Total Pomodoros</span>
+                                    <span class="stat-value" id="weeklyPomodoros">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Total Focus Time</span>
+                                    <span class="stat-value" id="weeklyFocusTime">0h 0m</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Average Daily Sessions</span>
+                                    <span class="stat-value" id="avgDailySessions">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="daily-breakdown">
+                            <h3>Weekly Report</h3> <div id="dailyChart" style="background: rgba(30, 144, 255, 0.03); padding: 20px; border-radius: 10px; min-height: 300px;">
+                                <div style="text-align: center; color: #666; padding: 60px;">
+                                    📊 Complete some Pomodoro sessions to see your daily progress here!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="calendar">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h2 id="calendarTitle">Loading Calendar...</h2>
+                        <div class="calendar-controls">
+                            <button onclick="previousMonth()" class="btn-icon" title="Previous Month">←</button>
+                            <button onclick="openAddEventModal()" class="add-event-btn">+ Add Event</button>
+                            <button onclick="nextMonth()" class="btn-icon" title="Next Month">→</button>
+                        </div>
+                        <button onclick="goToToday()" class="btn-secondary">Today</button>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid"></div>
+                </div>
+            </div>
+
+            <div class="page" id="eisenhower">
+                <div class="card">
+                    <h2 style="color: #1e90ff; margin-bottom: 20px;">🎯 Eisenhower Matrix - Advanced Task Manager</h2>
+                    
+                    <div class="matrix-info" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                        <h3>💡 How the Eisenhower Matrix Works:</h3>
+                        <ul style="margin: 10px 0; padding-left: 20px; line-height: 1.8;">
+                            <li><strong>Urgent:</strong> Needs immediate attention (deadlines, crises)</li>
+                            <li><strong>Important:</strong> Contributes to your long-term goals and values</li>
+                            <li><strong>Drag & Drop:</strong> Move tasks from the list below into the right quadrant</li>
+                        </ul>
+                    </div>
+            
+                    <div class="unassigned-tasks" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; min-height: 120px;">
+                        <h3 style="color: #1e90ff; margin-bottom: 15px;">📋 Your Tasks (Drag these to categorize)</h3>
+                        <div id="unassignedTaskList" class="task-list" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            <div style="width: 100%; text-align: center; color: #999; padding: 20px;">
+                                No unassigned tasks. Add tasks from the Task Manager page!
+                            </div>
+                        </div>
+                    </div>
+            
+                    <div class="eisenhower-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+                        
+                        <div class="quadrant do-first" data-quadrant="do_first" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 12px; padding: 20px; min-height: 300px;">
+                            <h3>🔥 Do First</h3>
+                            <p style="font-size: 0.85em; opacity: 0.9; margin-bottom: 15px;">Urgent & Important</p>
+                            <div class="task-drop-zone" style="min-height: 200px; border: 2px dashed rgba(255,255,255,0.3); border-radius: 8px; padding: 10px;">
+                                </div>
+                        </div>
+            
+                        <div class="quadrant schedule" data-quadrant="schedule" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border-radius: 12px; padding: 20px; min-height: 300px;">
+                            <h3>📅 Schedule</h3>
+                            <p style="font-size: 0.85em; opacity: 0.9; margin-bottom: 15px;">Important, Not Urgent</p>
+                            <div class="task-drop-zone" style="min-height: 200px; border: 2px dashed rgba(255,255,255,0.3); border-radius: 8px; padding: 10px;">
+                                </div>
+                        </div>
+            
+                        <div class="quadrant delegate" data-quadrant="delegate" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border-radius: 12px; padding: 20px; min-height: 300px;">
+                            <h3>👥 Delegate</h3>
+                            <p style="font-size: 0.85em; opacity: 0.9; margin-bottom: 15px;">Urgent, Not Important</p>
+                            <div class="task-drop-zone" style="min-height: 200px; border: 2px dashed rgba(255,255,255,0.3); border-radius: 8px; padding: 10px;">
+                                </div>
+                        </div>
+            
+                        <div class="quadrant eliminate" data-quadrant="eliminate" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; border-radius: 12px; padding: 20px; min-height: 300px;">
+                            <h3>🗑️ Eliminate</h3>
+                            <p style="font-size: 0.85em; opacity: 0.9; margin-bottom: 15px;">Not Urgent, Not Important</p>
+                            <div class="task-drop-zone" style="min-height: 200px; border: 2px dashed rgba(255,255,255,0.3); border-radius: 8px; padding: 10px;">
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="habits">
+                <div class="card">
+                    <h2 style="color: #1e90ff; margin-bottom: 30px;">🎯 Monthly Habit Tracker</h2>
+                    
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <input 
+                            type="text" 
+                            id="habitInput" 
+                            placeholder="Enter new habit (e.g., Exercise, Read, Meditate)..." 
+                            class="task-input" 
+                            style="flex: 1;"
+                            onkeypress="if(event.key === 'Enter') addHabit()"
+                        >
+                        <button class="add-task-btn" onclick="addHabit()">+ Add Habit</button>
+                    </div>
+            
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="margin: 0 0 10px 0;">📊 How to Use Monthly Habit Tracker:</h3>
+                        <ul style="margin: 0; padding-left: 20px; line-height: 1.8;">
+                            <li>Track your habits throughout the entire month</li>
+                            <li>Click on any day number to mark it as complete</li>
+                            <li>Build streaks by completing habits consecutively</li>
+                            <li>Navigate between months to view past progress</li>
+                            <li>Each circle shows the day of the month (1-31)</li>
+                        </ul>
+                    </div>
+            
+                    <div id="habitList">
+                        <div style="text-align: center; padding: 60px 20px; color: #666;">
+                            <div style="font-size: 48px; margin-bottom: 20px;">🎯</div>
+                            <h3 style="color: #1e90ff; margin-bottom: 10px;">No habits yet!</h3>
+                            <p>Add your first habit above to start tracking your monthly progress</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="goals">
+                <div class="card">
+                    <h2 style="color: #1e90ff; margin-bottom: 30px;">🏆 Goal Tracker</h2>
+                    
+                    <button class="submit-btn" onclick="openGoalModal()" style="margin-bottom: 20px;">+ New Goal</button>
+                    <div id="goalsList"></div>
+                </div>
+            </div>
+
+           <div class="page" id="journal">
+                <div class="page-header">
+                    <h1>📔 My Journal</h1>
+                    <button id="addJournalBtn" class="btn-add-journal">
+                        <span class="btn-icon">+</span>
+                        New Entry
+                    </button>
+                </div>
+                
+                <div id="journalEntriesList" class="journal-entries-grid">
+                    </div>
+            </div>
+
+            <div id="journalModal" class="modal">
+                <div class="modal-content journal-modal-content">
+                    <div class="modal-header">
+                        <h2>✍️ New Journal Entry</h2>
+                        <span class="close-modal">&times;</span>
+                    </div>
+                    
+                    <form id="journalForm" class="journal-form">
+                        <div class="form-group">
+                            <label for="journalTitleInput">Entry Title *</label>
+                            <input 
+                                type="text" 
+                                id="journalTitleInput" 
+                                class="form-input" 
+                                placeholder="Give your entry a title..."
+                                required
+                                maxlength="255"
+                            />
+                        </div>
+            
+                        <div class="form-group">
+                            <label for="journalDate">Date *</label>
+                            <input 
+                                type="date" 
+                                id="journalDate" 
+                                class="form-input" 
+                                required
+                            />
+                        </div>
+            
+                        <div class="form-row">
+    <div class="form-group">
+        <label for="journalStress">Stress Level *</label>
+        <select id="journalStress" class="form-select" required>
+            <option value="">Select level...</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+    </div>
+</div>
+            
+                        <div class="form-group">
+                            <label for="journalContentInput">What's on your mind? *</label>
+                            <textarea 
+                                id="journalContentInput" 
+                                class="form-textarea" 
+                                rows="10"
+                                placeholder="Write your thoughts, feelings, or reflections..."
+                                required
+                            ></textarea>
+                        </div>
+            
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="closeAllModals()">
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                Save Entry
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div id="viewJournalModal" class="modal">
+                <div class="modal-content journal-view-modal">
+                    <span class="close-modal">&times;</span>
+                    <div id="viewJournalContent">
+                        </div>
+                </div>
+            </div>
+
+            <div class="page" id="profile">
+                <div class="card">
+                    <h2 style="color: #1e90ff; margin-bottom: 30px;">⚙ Profile Settings</h2>
+                    <form id="settingsForm" style="display: grid; gap: 20px;">
+                        <div class="form-group">
+                            <label>Pomodoro Duration (minutes):</label>
+                            <input type="number" id="pomodoroLength" value="25" min="15" max="60" style="width: 100px;">
+                        </div>
+                        <div class="form-group">
+                            <label>Break Duration (minutes):</label>
+                            <input type="number" id="breakLength" value="5" min="3" max="15" style="width: 100px;">
+                        </div>
+                        <div class="form-group">
+                            <label>Daily Goal (Pomodoros):</label>
+                            <input type="number" id="dailyGoal" value="8" min="1" max="20" style="width: 100px;">
+                        </div>
+                        <button type="button" class="submit-btn" style="max-width: 200px;" onclick="saveSettings()">Save Settings</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>        <script src="js/app.js"></script>           <script src="js/utils.js"></script>         <script src="js/auth.js"></script>          <script src="js/tasks.js"></script>         <script src="js/pomodoro.js"></script>      <script src="js/analytics.js"></script>     <script src="js/calendar.js"></script>      <script src="js/habits.js"></script>        <script src="js/journal.js"></script>       <script src="js/eisenhower.js"></script>    <script src="js/settings.js"></script>
+</body>
+</html>
