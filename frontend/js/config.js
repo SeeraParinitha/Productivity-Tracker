@@ -1,6 +1,6 @@
 // ================= GLOBAL CONFIGURATION =================
 const CONFIG = {
-    API_URL: "http://localhost:5000",
+    API_URL: "https://productivity-backend-23275-dgfbhch0e6dng6dh.southindia-01.azurewebsites.net",
     DEFAULT_POMODORO_LENGTH: 25,
     DEFAULT_BREAK_LENGTH: 5,
     DEFAULT_DAILY_GOAL: 8,
