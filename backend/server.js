@@ -4,7 +4,7 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const bcrypt = require("bcrypt");
 const path = require("path");
-
+//yes
 // Load environment variables
 const envPath = path.resolve(__dirname, '.env');
 const result = dotenv.config({ path: envPath });
