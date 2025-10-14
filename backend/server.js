@@ -77,10 +77,16 @@ console.log("User:", dbConfig.user);
 console.log("Password:", dbConfig.password ? "***set***" : "EMPTY/NOT SET");
 console.log("Database:", dbConfig.database);
 
-const db = mysql.createConnection(dbConfig);
+// Use createPool instead of createConnection (better for Azure)
+const db = mysql.createPool({
+  ...dbConfig,
+  ssl: {
+    rejectUnauthorized: false  // IMPORTANT for Azure MySQL!
+  }
+});
 
-// Check database connection
-db.connect((err) => {
+// Test the pool connection
+db.getConnection((err, connection) => {
   if (err) {
     console.error("\n❌ Database connection failed!");
     console.error("Error code:", err.code);
@@ -89,15 +95,16 @@ db.connect((err) => {
     console.error("1. Check if MySQL is running");
     console.error("2. Verify your .env file exists in:", path.dirname(envPath));
     console.error("3. Ensure .env has these variables:");
-    console.error("   DB_HOST=localhost");
-    console.error("   DB_USER=root");
+    console.error("   DB_HOST=productivitytracker4677.mysql.database.azure.com");
+    console.error("   DB_USER=adminuser");
     console.error("   DB_PASSWORD=your_password_here");
     console.error("   DB_NAME=trackly");
     console.error("4. Make sure there are no spaces around = in .env");
     console.error("5. Restart the server after editing .env\n");
     return;
   }
-  console.log("✅ Connected to MySQL database as ID " + db.threadId);
+  console.log("✅ Connected to MySQL database!");
+  connection.release();
 });
 
 // Handle database connection errors
