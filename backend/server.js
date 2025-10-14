@@ -4,7 +4,7 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const bcrypt = require("bcrypt");
 const path = require("path");
-
+//yes
 // Load environment variables
 const envPath = path.resolve(__dirname, '.env');
 const result = dotenv.config({ path: envPath });
@@ -27,14 +27,15 @@ app.use(cors({
   origin: function(origin, callback) {
     if (!origin) return callback(null, true);
     
-    const allowedOrigins = [
-      'http://localhost:3000',
-      'http://127.0.0.1:3000',
-      'http://localhost:8080',
-      'http://127.0.0.1:8080',
-      'http://localhost:5500',
-      'http://127.0.0.1:5500'
-    ];
+   const allowedOrigins = [
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  'http://localhost:8080',
+  'http://127.0.0.1:8080',
+  'http://localhost:5500',
+  'http://127.0.0.1:5500',
+  'https://blue-water-028fcfe00.1.azurestaticapps.net'
+];
     
     if (allowedOrigins.includes(origin)) {
       return callback(null, true);
